@@ -71,6 +71,7 @@
   event: "MuckRock"
   place: { pt: "Online, em inglês", en: "Online" }
   kind: { pt: "Apresentação", en: "Presentation" }
+  image: "/img/events/muckrock-for-the-record-2024.webp"
   links:
     - label: { pt: "Vídeo", en: "Video" }
       url: "https://www.youtube.com/watch?v=pu1oqLdmKc8"

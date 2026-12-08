@@ -11,6 +11,7 @@ role:
 context:
   pt: "Código aberto"
   en: "Open source"
+logo: "/img/hex/ispdata.png"
 period: "2023–"
 stack: ["R", "CRAN"]
 links:

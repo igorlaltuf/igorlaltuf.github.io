@@ -7,6 +7,7 @@
     en: "Brown Institute for Media Innovation, Columbia University"
   place: { pt: "Nova York, outubro", en: "New York, October" }
   kind: { pt: "Apresentação", en: "Presentation" }
+  image: "/img/events/laia-brown-institute-2026.webp"
   links:
     - label: { pt: "Página do projeto", en: "Project page" }
       url: "https://brown.columbia.edu/portfolio/laia-ai-for-transparency-accuracy-for-democracy/"
@@ -20,6 +21,7 @@
     en: "2nd International Week on Oversight and Anti-Corruption, Federal District Comptroller General's Office"
   place: "Câmara Legislativa do DF, Brasília"
   kind: { pt: "Palestra", en: "Talk" }
+  image: "/img/events/semana-combate-corrupcao-2026.webp"
   links:
     - label: { pt: "Vídeo", en: "Video (in Portuguese)" }
       url: "https://www.youtube.com/watch?v=oYT_iBP0etI&t=4424s"
@@ -32,6 +34,7 @@
     en: "FOIA Friday, MuckRock. With Vitor Baptista and Bruno Morassutti (Fiquem Sabendo) and Neus Vidal (Seek Initiative)"
   place: { pt: "Online, em inglês", en: "Online" }
   kind: { pt: "Conversa", en: "Conversation" }
+  image: "/img/events/muckrock-foia-friday-2026.webp"
   links:
     - label: { pt: "Vídeo", en: "Video" }
       url: "https://www.youtube.com/watch?v=ULbYaMk8O5Y"
@@ -45,6 +48,7 @@
     en: "Coda.Br 2025, Brazilian Conference on Data Journalism and Digital Methods"
   place: "Insper, São Paulo"
   kind: { pt: "Painel", en: "Panel" }
+  image: "/img/events/codabr-2025.webp"
   links:
     - label: { pt: "Página da sessão", en: "Session page" }
       url: "https://escoladedados.org/coda/coda-br-2025-transparencia-e-protecao-de-dados-acessos-disputas-e-interpretacoes-no-brasil/"
@@ -54,9 +58,11 @@
   order: 1
   title: "Como transformar planilhas em mapas interativos"
   event:
-    pt: "Disciplina de Jornalismo de Dados, curso de Jornalismo da Unisinos"
-    en: "Data Journalism course, Unisinos School of Journalism"
-  kind: { pt: "Aula", en: "Guest lecture" }
+    pt: "Aula aberta Transparência na Prática, Fiquem Sabendo"
+    en: "Transparência na Prática open class, Fiquem Sabendo"
+  place: { pt: "Online", en: "Online, in Portuguese" }
+  kind: { pt: "Aula aberta", en: "Open class" }
+  image: "/img/events/planilhas-em-mapas-2025.webp"
 
 - id: muckrock-for-the-record-2024
   year: 2024
@@ -88,14 +94,7 @@
     pt: "Curso de Gestão Pública para o Desenvolvimento Econômico e Social, IPPUR-UFRJ"
     en: "Public Management for Economic and Social Development programme, IPPUR-UFRJ"
   kind: { pt: "Oficina", en: "Workshop" }
-
-- id: ippur-r-2023
-  year: 2023
-  title: "Uso do R na análise de dados públicos"
-  event:
-    pt: "Disciplina eletiva de Mobilidade Urbana, IPPUR-UFRJ"
-    en: "Urban Mobility elective course, IPPUR-UFRJ"
-  kind: { pt: "Aula", en: "Guest lecture" }
+  image: "/img/events/oficina-r-pur-2023.webp"
 
 - id: abraji-2022
   year: 2022

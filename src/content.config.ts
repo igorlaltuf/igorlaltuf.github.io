@@ -20,6 +20,8 @@ const projects = defineCollection({
     summary: bilingual,
     role: bilingual,
     context: bilingual,
+    // Logo hexagonal do pacote, em public/img/hex/.
+    logo: z.string().optional(),
     period: z.string(),
     stack: z.array(z.string()).default([]),
     links,

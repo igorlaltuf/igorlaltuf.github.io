@@ -49,6 +49,125 @@ const stats = [
 
 const census = 'Fonte: Censo Demográfico de 2010. Elaboração própria.';
 const sample = 'Fonte: Amostra do Censo Demográfico de 2010. Elaboração própria.';
+const rais = 'Fonte: RAIS de 2019. Elaboração própria.';
+
+type MapItem = { id: string; name: string; unit: string; title: string; file: string; source: string };
+const maps: Record<string, MapItem[]> = {
+  habitacao: [
+    {
+      id: 'densidade-setor',
+      name: 'Densidade demográfica',
+      unit: 'por setor censitário',
+      title: 'Densidade demográfica por setor censitário',
+      file: 'densidade-setor',
+      source: census,
+    },
+    {
+      id: 'densidade-bairro',
+      name: 'Densidade demográfica',
+      unit: 'por bairro',
+      title: 'Densidade demográfica por bairro',
+      file: 'densidade-bairro',
+      source: census,
+    },
+    {
+      id: 'setores-economicos',
+      name: 'Setor econômico predominante',
+      unit: 'por bairro',
+      title: 'Setor econômico com mais vínculos ativos em cada bairro',
+      file: 'setores-economicos',
+      source: `Considera os setores com pelo menos 100 vínculos no bairro. ${rais}`,
+    },
+    {
+      id: 'vinculos-bairro',
+      name: 'Concentração de empregos',
+      unit: 'por bairro',
+      title: 'Bairros com mais de 500 vínculos ativos',
+      file: 'vinculos-bairro',
+      source: rais,
+    },
+  ],
+  desigualdades: [
+    {
+      id: 'renda',
+      name: 'Renda acima de 5 salários mínimos',
+      unit: 'por setor censitário',
+      title: 'Pessoas com rendimento acima de 5 salários mínimos',
+      file: 'renda',
+      source: census,
+    },
+    {
+      id: 'negros-pardos',
+      name: 'Pessoas negras e pardas',
+      unit: 'por setor censitário',
+      title: 'Pessoas negras e pardas',
+      file: 'negros-pardos',
+      source: census,
+    },
+    {
+      id: 'automoveis',
+      name: 'Domicílios com automóvel',
+      unit: 'por área de ponderação',
+      title: 'Domicílios com automóvel',
+      file: 'automoveis',
+      source: sample,
+    },
+    {
+      id: 'motocicletas',
+      name: 'Domicílios com motocicleta',
+      unit: 'por área de ponderação',
+      title: 'Domicílios com motocicleta',
+      file: 'motocicletas',
+      source: sample,
+    },
+  ],
+  mobilidade: [
+    {
+      id: 'meia-hora',
+      name: 'Até meia hora até o trabalho',
+      unit: 'por área de ponderação',
+      title: 'Trabalhadores que chegam ao trabalho em menos de meia hora',
+      file: 'meia-hora',
+      source: sample,
+    },
+    {
+      id: 'trabalho-em-casa',
+      name: 'Trabalho no próprio domicílio',
+      unit: 'por área de ponderação',
+      title: 'Pessoas que trabalham no próprio domicílio',
+      file: 'trabalho-em-casa',
+      source: sample,
+    },
+  ],
+};
+
+const rankings = [
+  {
+    id: 'ranking-motorizacao',
+    name: 'Motorização em 2020',
+    title: 'Taxa de motorização em 2020: municípios de 100 a 300 mil habitantes',
+    file: 'tabela-motorizacao-2020',
+    source: 'Fonte: Senatran. Elaboração própria.',
+    ranked: true,
+  },
+  {
+    id: 'ranking-mortalidade',
+    name: 'Mortalidade em 2019',
+    title: 'Mortalidade por acidentes de transporte em 2019: municípios de 100 a 300 mil habitantes',
+    file: 'tabela-mortalidade-2019',
+    source: 'Fonte: DataSUS e IBGE. Elaboração própria.',
+    ranked: true,
+  },
+  {
+    id: 'tipo-vitima',
+    name: 'Vítimas por tipo',
+    title: 'Vítimas de acidentes de trânsito, de 2006 a 2020',
+    file: 'tabela-tipo-obito',
+    source: 'Fonte: DataSUS e IBGE. Elaboração própria.',
+    ranked: false,
+  },
+];
+
 const sections = [
   { id: 'habitacao-e-emprego', title: 'Habitação e emprego' },
   { id: 'desigualdades', title: 'Desigualdades' },
@@ -92,191 +211,236 @@ const sections = [
     }
   </ul>
 
-  <nav class="tabs" aria-label="Seções do painel">
-    <ul>
+  <div class="dash" data-switch data-hash>
+    <div class="tabs" role="tablist" aria-label="Seções do painel">
       {
-        sections.map((section) => (
-          <li>
-            <a href={`#${section.id}`}>{section.title}</a>
-          </li>
+        sections.map((section, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${section.id}`}
+            aria-controls={section.id}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            {section.title}
+          </button>
         ))
       }
-    </ul>
-  </nav>
-
-  <p class="hint">Nos mapas, passe o mouse ou toque em uma área para ver os valores.</p>
-
-  <section class="panel" id="habitacao-e-emprego">
-    <h2>Habitação e emprego</h2>
-    <div class="grid">
-      <article class="card">
-        <h3>Densidade demográfica por setor censitário</h3>
-        <MapView src={`${data}/densidade-setor.json`} label="Mapa da densidade demográfica por setor censitário" />
-        <p class="source">{census}</p>
-      </article>
-      <article class="card">
-        <h3>Densidade demográfica por bairro</h3>
-        <MapView src={`${data}/densidade-bairro.json`} label="Mapa da densidade demográfica por bairro" />
-        <p class="source">{census}</p>
-      </article>
-      <article class="card">
-        <h3>Setor econômico com mais vínculos ativos em cada bairro</h3>
-        <MapView src={`${data}/setores-economicos.json`} label="Mapa do setor econômico predominante por bairro" />
-        <p class="source">
-          Considera os setores com pelo menos 100 vínculos no bairro. Fonte: RAIS de 2019. Elaboração própria.
-        </p>
-      </article>
-      <article class="card">
-        <h3>Bairros com mais de 500 vínculos ativos</h3>
-        <MapView src={`${data}/vinculos-bairro.json`} label="Mapa dos bairros com mais de 500 vínculos ativos" />
-        <p class="source">Fonte: RAIS de 2019. Elaboração própria.</p>
-      </article>
     </div>
-  </section>
 
-  <section class="panel" id="desigualdades">
-    <h2>Desigualdades</h2>
-    <div class="grid">
-      <article class="card">
-        <h3>Pessoas com rendimento acima de 5 salários mínimos, por setor censitário</h3>
-        <MapView src={`${data}/renda.json`} label="Mapa da proporção de pessoas com rendimento acima de 5 salários mínimos" />
-        <p class="source">{census}</p>
-      </article>
-      <article class="card">
-        <h3>Pessoas negras e pardas, por setor censitário</h3>
-        <MapView src={`${data}/negros-pardos.json`} label="Mapa da proporção de pessoas negras e pardas" />
-        <p class="source">{census}</p>
-      </article>
-      <article class="card">
-        <h3>Domicílios com automóvel, por área de ponderação</h3>
-        <MapView src={`${data}/automoveis.json`} label="Mapa da proporção de domicílios com automóvel" />
-        <p class="source">{sample}</p>
-      </article>
-      <article class="card">
-        <h3>Domicílios com motocicleta, por área de ponderação</h3>
-        <MapView src={`${data}/motocicletas.json`} label="Mapa da proporção de domicílios com motocicleta" />
-        <p class="source">{sample}</p>
-      </article>
-    </div>
-  </section>
+    {
+      (
+        [
+          ['habitacao-e-emprego', maps.habitacao],
+          ['desigualdades', maps.desigualdades],
+        ] as [string, MapItem[]][]
+      ).map(([id, items], i) => (
+        <section class="panel" role="tabpanel" id={id} aria-labelledby={`tab-${id}`} hidden={i > 0}>
+          <div class="explorer" data-switch>
+            <div class="picker" role="tablist" aria-label="Indicador do mapa" aria-orientation="vertical">
+              <p class="picker-title">Indicador</p>
+              {items.map((item, j) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`tab-${item.id}`}
+                  aria-controls={`mapa-${item.id}`}
+                  aria-selected={j === 0 ? 'true' : 'false'}
+                  tabindex={j === 0 ? 0 : -1}
+                >
+                  <span>{item.name}</span>
+                  <small>{item.unit}</small>
+                </button>
+              ))}
+              <p class="hint">Passe o mouse ou toque em uma área do mapa para ver os valores.</p>
+            </div>
+            {items.map((item, j) => (
+              <div class="view" role="tabpanel" id={`mapa-${item.id}`} aria-labelledby={`tab-${item.id}`} hidden={j > 0}>
+                <h2>{item.title}</h2>
+                <MapView src={`${data}/${item.file}.json`} label={`Mapa: ${item.title}`} height="34rem" />
+                <p class="source">{item.source}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))
+    }
 
-  <section class="panel" id="seguranca-viaria">
-    <h2>Segurança viária</h2>
-    <div class="grid">
-      <article class="card">
-        <h3>Taxa de motorização, de 2003 a 2020</h3>
-        <p class="sub">Automóveis a cada 100 mil habitantes</p>
-        <BarChart
-          points={charts.motorizacao.points as [number, number][]}
-          label="Gráfico de barras da taxa de motorização de Teresópolis de 2003 a 2020"
-          unit="automóveis por 100 mil habitantes"
-        />
-        <p class="source">Fonte: Senatran. Elaboração própria.</p>
-      </article>
-      <article class="card">
-        <h3>Óbitos por acidentes de trânsito, de 2006 a 2020</h3>
-        <p class="sub">Óbitos anuais a cada 100 mil habitantes</p>
-        <BarChart
-          points={charts.obitos.points as [number, number][]}
-          label="Gráfico de barras dos óbitos por acidentes de trânsito em Teresópolis de 2006 a 2020"
-          unit="óbitos por 100 mil habitantes"
-        />
-        <p class="source">Fonte: DataSUS e IBGE. Elaboração própria.</p>
-      </article>
-      <article class="card wide">
-        <h3>Taxa de motorização em 2020: municípios de 100 a 300 mil habitantes</h3>
-        <DataTable
-          src={`${data}/tabela-motorizacao-2020.json`}
-          label="Ranking da taxa de motorização em 2020"
-          ranked
-          searchable
-          highlight={city}
-        />
-        <p class="source">Fonte: Senatran. Elaboração própria.</p>
-      </article>
-      <article class="card wide">
-        <h3>Mortalidade por acidentes de transporte em 2019: municípios de 100 a 300 mil habitantes</h3>
-        <DataTable
-          src={`${data}/tabela-mortalidade-2019.json`}
-          label="Ranking da mortalidade por acidentes de transporte em 2019"
-          ranked
-          searchable
-          highlight={city}
-        />
-        <p class="source">Fonte: DataSUS e IBGE. Elaboração própria.</p>
-      </article>
-      <article class="card wide">
-        <h3>Vítimas de acidentes de trânsito, de 2006 a 2020</h3>
-        <DataTable src={`${data}/tabela-tipo-obito.json`} label="Óbitos por tipo de vítima" pageSize={12} />
-        <p class="source">Fonte: DataSUS e IBGE. Elaboração própria.</p>
-      </article>
-    </div>
-  </section>
+    <section class="panel" role="tabpanel" id="seguranca-viaria" aria-labelledby="tab-seguranca-viaria" hidden>
+      <div class="grid">
+        <article class="card">
+          <h2>Taxa de motorização, de 2003 a 2020</h2>
+          <p class="sub">Automóveis a cada 100 mil habitantes</p>
+          <BarChart
+            points={charts.motorizacao.points as [number, number][]}
+            label="Gráfico de barras da taxa de motorização de Teresópolis de 2003 a 2020"
+            unit="automóveis por 100 mil habitantes"
+          />
+          <p class="source">Fonte: Senatran. Elaboração própria.</p>
+        </article>
+        <article class="card">
+          <h2>Óbitos por acidentes de trânsito, de 2006 a 2020</h2>
+          <p class="sub">Óbitos anuais a cada 100 mil habitantes</p>
+          <BarChart
+            points={charts.obitos.points as [number, number][]}
+            label="Gráfico de barras dos óbitos por acidentes de trânsito em Teresópolis de 2006 a 2020"
+            unit="óbitos por 100 mil habitantes"
+          />
+          <p class="source">Fonte: DataSUS e IBGE. Elaboração própria.</p>
+        </article>
+      </div>
 
-  <section class="panel" id="mobilidade-urbana">
-    <h2>Mobilidade urbana</h2>
-    <div class="grid">
-      <article class="card">
-        <h3>Trabalhadores que chegam ao trabalho em menos de meia hora</h3>
-        <MapView src={`${data}/meia-hora.json`} label="Mapa da proporção de trabalhadores que chegam ao trabalho em menos de meia hora" />
-        <p class="source">{sample}</p>
+      <article class="card tables" data-switch>
+        <div class="chips" role="tablist" aria-label="Tabela">
+          {
+            rankings.map((table, j) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${table.id}`}
+                aria-controls={table.id}
+                aria-selected={j === 0 ? 'true' : 'false'}
+                tabindex={j === 0 ? 0 : -1}
+              >
+                {table.name}
+              </button>
+            ))
+          }
+        </div>
+        {
+          rankings.map((table, j) => (
+            <div class="view" role="tabpanel" id={table.id} aria-labelledby={`tab-${table.id}`} hidden={j > 0}>
+              <h2>{table.title}</h2>
+              {table.ranked ? (
+                <DataTable src={`${data}/${table.file}.json`} label={table.title} ranked searchable highlight={city} />
+              ) : (
+                <DataTable src={`${data}/${table.file}.json`} label={table.title} pageSize={15} />
+              )}
+              <p class="source">{table.source}</p>
+            </div>
+          ))
+        }
       </article>
+    </section>
+
+    <section class="panel" role="tabpanel" id="mobilidade-urbana" aria-labelledby="tab-mobilidade-urbana" hidden>
+      <div class="explorer" data-switch>
+        <div class="picker" role="tablist" aria-label="Indicador do mapa" aria-orientation="vertical">
+          <p class="picker-title">Indicador</p>
+          {
+            maps.mobilidade.map((item, j) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${item.id}`}
+                aria-controls={`mapa-${item.id}`}
+                aria-selected={j === 0 ? 'true' : 'false'}
+                tabindex={j === 0 ? 0 : -1}
+              >
+                <span>{item.name}</span>
+                <small>{item.unit}</small>
+              </button>
+            ))
+          }
+          <p class="hint">Passe o mouse ou toque em uma área do mapa para ver os valores.</p>
+        </div>
+        {
+          maps.mobilidade.map((item, j) => (
+            <div class="view" role="tabpanel" id={`mapa-${item.id}`} aria-labelledby={`tab-${item.id}`} hidden={j > 0}>
+              <h2>{item.title}</h2>
+              <MapView src={`${data}/${item.file}.json`} label={`Mapa: ${item.title}`} height="34rem" />
+              <p class="source">{item.source}</p>
+            </div>
+          ))
+        }
+      </div>
+
       <article class="card">
-        <h3>Pessoas que trabalham no próprio domicílio</h3>
-        <MapView src={`${data}/trabalho-em-casa.json`} label="Mapa da proporção de pessoas que trabalham no próprio domicílio" />
-        <p class="source">{sample}</p>
-      </article>
-      <article class="card wide">
-        <h3>Municípios que mais recebem trabalhadores vindos de Teresópolis</h3>
+        <h2>Municípios que mais recebem trabalhadores vindos de Teresópolis</h2>
         <DataTable src={`${data}/tabela-destinos-trabalho.json`} label="Destinos de trabalho fora de Teresópolis" />
         <p class="source">Fonte: Amostra do Censo de 2010. Elaboração própria.</p>
       </article>
-    </div>
-  </section>
+    </section>
 
-  <section class="panel" id="instrumentos-municipais">
-    <h2>Instrumentos municipais</h2>
-    <article class="card">
-      <h3>Instrumentos municipais de mobilidade urbana</h3>
-      <p class="sub">
-        Cada município soma um ponto por instrumento que declara ter. Teresópolis tem {instr.row[instr.row.length - 1]}
-        de 8.
-      </p>
-      <DataTable
-        src={`${data}/tabela-instrumentos.json`}
-        label="Instrumentos municipais de mobilidade urbana"
-        pageSize={15}
-        searchable
-        highlight={city}
-      />
-      <p class="source">Fonte: MUNIC de 2020. Elaboração própria.</p>
-    </article>
-  </section>
+    <section
+      class="panel"
+      role="tabpanel"
+      id="instrumentos-municipais"
+      aria-labelledby="tab-instrumentos-municipais"
+      hidden
+    >
+      <article class="card">
+        <h2>Instrumentos municipais de mobilidade urbana</h2>
+        <p class="sub">
+          Cada município soma um ponto por instrumento que declara ter. Teresópolis tem {
+            instr.row[instr.row.length - 1]
+          } de 8.
+        </p>
+        <DataTable
+          src={`${data}/tabela-instrumentos.json`}
+          label="Instrumentos municipais de mobilidade urbana"
+          pageSize={15}
+          searchable
+          highlight={city}
+        />
+        <p class="source">Fonte: MUNIC de 2020. Elaboração própria.</p>
+      </article>
+    </section>
+  </div>
 </Base>
 
 <script>
-  // Marca no menu a seção que está na tela.
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.tabs a')];
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        for (const link of links) {
-          const current = link.hash === `#${entry.target.id}`;
-          if (current) link.setAttribute('aria-current', 'true');
-          else link.removeAttribute('aria-current');
-        }
+  // Abas: cada [data-switch] mostra um painel por vez. O conjunto principal
+  // (data-hash) guarda a seção aberta no endereço, para poder ser compartilhada.
+  function setup(root: HTMLElement) {
+    const list = root.querySelector<HTMLElement>(':scope > [role="tablist"]')!;
+    const tabs = [...list.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const panes = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')!)!);
+    const useHash = root.dataset.hash !== undefined;
+
+    const select = (index: number, byUser = false) => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        tab.tabIndex = i === index ? 0 : -1;
+        panes[i].hidden = i !== index;
+      });
+      if (!byUser) return;
+      if (useHash) {
+        history.replaceState(null, '', `#${panes[index].id}`);
+        // Com o menu preso no topo, volta ao início da seção escolhida.
+        if (list.getBoundingClientRect().top <= 1) root.scrollIntoView();
       }
-    },
-    { rootMargin: '-20% 0px -70% 0px' },
-  );
-  document.querySelectorAll('.panel').forEach((panel) => observer.observe(panel));
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i, true));
+      tab.addEventListener('keydown', (event) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        const next = (i + step + tabs.length) % tabs.length;
+        select(next, true);
+        tabs[next].focus();
+      });
+    });
+
+    if (useHash) {
+      const fromHash = () => {
+        const index = panes.findIndex((pane) => `#${pane.id}` === location.hash);
+        if (index >= 0) select(index);
+      };
+      fromHash();
+      window.addEventListener('hashchange', fromHash);
+    }
+  }
+  document.querySelectorAll<HTMLElement>('[data-switch]').forEach(setup);
 </script>
 
 <style>
   .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
     gap: 1rem;
   }
 
@@ -306,56 +470,131 @@ const sections = [
     color: var(--muted);
   }
 
-  /* Navegação entre as seções: fica presa no topo durante a rolagem. */
+  .dash {
+    margin-top: 2rem;
+  }
+
+  button[role='tab'] {
+    font: inherit;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  button[role='tab']:hover {
+    color: var(--text);
+  }
+
+  /* Abas das seções: ficam presas no topo durante a rolagem. */
   .tabs {
     position: sticky;
     top: 0;
     z-index: 5;
-    margin-top: 2rem;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
 
-  .tabs ul {
-    display: flex;
-    gap: 0.25rem;
-    overflow-x: auto;
-  }
-
-  .tabs a {
-    display: block;
-    padding: 0.7rem 0.9rem;
+  .tabs button {
+    padding: 0.75rem 0.95rem;
     border-bottom: 3px solid transparent;
-    color: var(--muted);
     font-size: 0.97rem;
-    text-decoration: none;
     white-space: nowrap;
   }
 
-  .tabs a:hover {
-    color: var(--text);
-  }
-
-  .tabs a[aria-current='true'] {
+  .tabs button[aria-selected='true'] {
     border-bottom-color: var(--accent);
     color: var(--text);
     font-weight: 600;
   }
 
-  .hint {
-    margin-top: 1rem;
-    font-size: 0.9rem;
+  .panel {
+    padding-top: 1.5rem;
+    scroll-margin-top: 3.5rem;
+  }
+
+  .panel > * + * {
+    margin-top: 1.5rem;
+  }
+
+  .panel h2 {
+    font-size: 1.15rem;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  /* Um mapa por vez, escolhido na lista ao lado. */
+  .explorer {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .picker {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .picker-title {
+    margin-bottom: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--muted);
   }
 
-  .panel {
-    margin-top: 2.5rem;
-    scroll-margin-top: 4rem;
+  .picker button {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--line);
+    border-left-width: 4px;
+    border-radius: 6px;
+    line-height: 1.3;
+    text-align: left;
   }
 
-  .panel > h2 {
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
+  .picker button span {
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .picker button small {
+    font-size: 0.82rem;
+  }
+
+  .picker button[aria-selected='true'] {
+    background: var(--surface);
+    border-color: var(--accent);
+  }
+
+  .picker button[aria-selected='true'] span {
+    font-weight: 600;
+  }
+
+  .hint {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .view {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    min-width: 0;
+  }
+
+  .view[hidden] {
+    display: none;
   }
 
   .grid {
@@ -374,31 +613,62 @@ const sections = [
     border-radius: 6px;
   }
 
-  .card.wide {
-    grid-column: 1 / -1;
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.4rem;
   }
 
-  .card h3 {
-    font-size: 1.05rem;
-    line-height: 1.35;
-    text-wrap: pretty;
+  .chips button {
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.92rem;
   }
 
-  .card .sub {
+  .chips button[aria-selected='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  .sub {
     margin-top: -0.4rem;
     font-size: 0.92rem;
     color: var(--muted);
   }
 
-  .card .source {
-    margin-top: auto;
+  .source {
     font-size: 0.85rem;
     color: var(--muted);
   }
 
   @media (max-width: 52rem) {
-    .grid {
+    .grid,
+    .explorer {
       grid-template-columns: 1fr;
+    }
+
+    .explorer {
+      gap: 1rem;
+    }
+
+    .picker {
+      flex-flow: row wrap;
+    }
+
+    .picker-title,
+    .picker .hint {
+      flex-basis: 100%;
+    }
+
+    .picker .hint {
+      margin-top: 0.25rem;
+    }
+
+    .picker button {
+      flex: 1 1 12rem;
     }
   }
 </style>

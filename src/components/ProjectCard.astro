@@ -13,8 +13,13 @@ const p = project.data;
 ---
 
 <article class="card">
-  <p class="meta">{p.context[lang]} · {p.period}</p>
-  <Heading class="title">{p.title[lang]}</Heading>
+  <div class:list={['head', { 'has-logo': p.logo }]}>
+    <div>
+      <p class="meta">{p.context[lang]} · {p.period}</p>
+      <Heading class="title">{p.title[lang]}</Heading>
+    </div>
+    {p.logo && <img class="hex" src={p.logo} alt="" width="52" height="60" loading="lazy" />}
+  </div>
   <p>{p.summary[lang]}</p>
   <p class="role"><strong>{ui[lang].roleLabel}:</strong> {p.role[lang]}</p>
   {
@@ -48,6 +53,25 @@ const p = project.data;
     background: var(--bg);
     border: 1px solid var(--line);
     border-radius: 6px;
+  }
+
+  .head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .head > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .hex {
+    flex: none;
+    width: auto;
+    height: 4.75rem;
   }
 
   .meta {

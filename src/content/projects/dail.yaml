@@ -11,6 +11,7 @@ role:
 context:
   pt: "Código aberto"
   en: "Open source"
+logo: "/img/hex/dail.png"
 period: "2022–"
 stack: ["R", "CRAN"]
 links:

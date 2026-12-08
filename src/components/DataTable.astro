@@ -1,0 +1,162 @@
+---
+// Tabela com busca e paginação. Os dados vêm de um JSON em public/data/.
+interface Props {
+  src: string;
+  label: string;
+  pageSize?: number;
+  /** Mostra a coluna "Posição": a ordem das linhas é a de um ranking. */
+  ranked?: boolean;
+  /** Município a destacar; também liga o botão que leva até ele. */
+  highlight?: string;
+  searchable?: boolean;
+}
+
+const { src, label, pageSize = 10, ranked = false, highlight = '', searchable = false } = Astro.props;
+---
+
+<div class="datatable" data-src={src} data-page-size={pageSize} data-ranked={String(ranked)} data-highlight={highlight}>
+  {
+    (searchable || highlight) && (
+      <div class="tools">
+        {searchable && (
+          <label>
+            <span class="sr-only">Buscar em {label}</span>
+            <input type="search" placeholder="Buscar município" />
+          </label>
+        )}
+        {highlight && (
+          <button type="button" class="jump" hidden>
+            Ir para {highlight}
+          </button>
+        )}
+      </div>
+    )
+  }
+  <div class="table-wrap" role="region" aria-label={label} tabindex="0">
+    <p class="table-status">Carregando tabela…</p>
+  </div>
+  <div class="pager" hidden>
+    <button type="button" class="prev">← Anterior</button>
+    <span class="count" aria-live="polite"></span>
+    <button type="button" class="next">Próxima →</button>
+  </div>
+</div>
+
+<script>
+  import '../scripts/datatable.ts';
+</script>
+
+<style is:global>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .datatable .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .datatable input[type='search'] {
+    width: min(100%, 16rem);
+    padding: 0.35rem 0.6rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+  }
+
+  .datatable button {
+    padding: 0.3rem 0.7rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .datatable button:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+
+  .datatable button:disabled {
+    color: var(--muted);
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  .datatable .table-wrap {
+    overflow-x: auto;
+  }
+
+  .datatable table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .datatable th,
+  .datatable td {
+    padding: 0.4rem 0.7rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .datatable thead th {
+    border-bottom: 2px solid var(--line);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    vertical-align: bottom;
+  }
+
+  .datatable tbody th {
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .datatable .num {
+    text-align: right;
+  }
+
+  .datatable .pos {
+    color: var(--muted);
+  }
+
+  .datatable tr.highlight > * {
+    background: #e7f3f0;
+    font-weight: 600;
+  }
+
+  .datatable .pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .datatable .pager[hidden] {
+    display: none;
+  }
+
+  .datatable .empty,
+  .datatable .table-status {
+    padding: 1rem 0;
+    color: var(--muted);
+  }
+</style>

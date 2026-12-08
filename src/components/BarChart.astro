@@ -1,0 +1,144 @@
+---
+// Gráfico de barras simples em SVG, montado na geração do site.
+interface Props {
+  points: [number, number][];
+  label: string;
+  unit: string;
+}
+
+const { points, label, unit } = Astro.props;
+const W = 640;
+const H = 300;
+const pad = { top: 16, right: 8, bottom: 34, left: 56 };
+const innerW = W - pad.left - pad.right;
+const innerH = H - pad.top - pad.bottom;
+const max = Math.max(...points.map(([, y]) => y));
+// Passo "redondo" para as marcas do eixo vertical.
+const rough = max / 4;
+const pow = 10 ** Math.floor(Math.log10(rough));
+const step = [1, 2, 5, 10].map((m) => m * pow).find((s) => s >= rough)!;
+const top = Math.ceil(max / step) * step;
+const ticks = Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step);
+const band = innerW / points.length;
+const fmt = new Intl.NumberFormat('pt-BR');
+const y = (v: number) => pad.top + innerH - (v / top) * innerH;
+---
+
+<figure class="chart">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+    {
+      ticks.map((t) => (
+        <g>
+          <line x1={pad.left} x2={W - pad.right} y1={y(t)} y2={y(t)} class="grid" />
+          <text x={pad.left - 8} y={y(t)} class="tick y">
+            {fmt.format(t)}
+          </text>
+        </g>
+      ))
+    }
+    {
+      points.map(([x, v], i) => (
+        <g>
+          <rect x={pad.left + i * band + band * 0.14} y={y(v)} width={band * 0.72} height={y(0) - y(v)} class="bar">
+            <title>{`${x}: ${fmt.format(v)} ${unit}`}</title>
+          </rect>
+          {(i % 2 === 0 || points.length <= 10) && (
+            <text x={pad.left + i * band + band / 2} y={H - 12} class="tick x">
+              {x}
+            </text>
+          )}
+        </g>
+      ))
+    }
+  </svg>
+  <details>
+    <summary>Ver os valores</summary>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Ano</th>
+          <th scope="col">{unit}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          points.map(([x, v]) => (
+            <tr>
+              <td>{x}</td>
+              <td>{fmt.format(v)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </details>
+</figure>
+
+<style>
+  .chart {
+    margin: 0;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .grid {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+
+  .bar {
+    fill: #2c3e50;
+  }
+
+  .bar:hover {
+    fill: var(--accent);
+  }
+
+  .tick {
+    fill: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tick.y {
+    text-anchor: end;
+    dominant-baseline: middle;
+  }
+
+  .tick.x {
+    text-anchor: middle;
+  }
+
+  details {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  summary {
+    width: fit-content;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  table {
+    margin-top: 0.5rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    padding: 0.15rem 1.25rem 0.15rem 0;
+    text-align: left;
+  }
+
+  td:last-child,
+  th:last-child {
+    text-align: right;
+    padding-right: 0;
+  }
+</style>

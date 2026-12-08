@@ -1,0 +1,132 @@
+---
+// Mapa interativo carregado de um arquivo JSON em public/data/.
+interface Props {
+  src: string;
+  label: string;
+  height?: string;
+}
+
+const { src, label, height = '26rem' } = Astro.props;
+---
+
+<div class="mapview" data-src={src}>
+  <div class="map-canvas" role="region" aria-label={label} style={`height: ${height}`}>
+    <p class="map-status">Carregando mapa…</p>
+  </div>
+  <div class="map-legend"></div>
+</div>
+
+<script>
+  import '../scripts/mapview.ts';
+</script>
+
+<style is:global>
+  .mapview .map-canvas {
+    position: relative;
+    z-index: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-family: var(--sans);
+  }
+
+  .mapview .map-status {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin-top: 0.6rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .map-legend .legend-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.8rem;
+  }
+
+  .map-legend .legend-title {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .map-legend ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+  }
+
+  .map-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .map-legend .swatch {
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 1px solid rgb(0 0 0 / 25%);
+    border-radius: 2px;
+  }
+
+  .map-legend .line {
+    width: 1.3rem;
+    height: 0.22rem;
+    border-radius: 2px;
+  }
+
+  .map-legend .legend-gradient {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .map-legend .legend-gradient i {
+    width: 8rem;
+    height: 0.75rem;
+    border: 1px solid rgb(0 0 0 / 25%);
+    border-radius: 2px;
+  }
+
+  .leaflet-popup-content {
+    margin: 0.75rem 0.9rem;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+
+  .leaflet-popup-content .popup-title {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.98rem;
+  }
+
+  .leaflet-popup-content table {
+    border-collapse: collapse;
+  }
+
+  .leaflet-popup-content th {
+    padding: 0.12rem 0.9rem 0.12rem 0;
+    font-weight: 400;
+    color: var(--muted);
+    text-align: left;
+  }
+
+  .leaflet-popup-content td {
+    padding: 0.12rem 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

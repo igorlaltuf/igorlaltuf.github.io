@@ -3,8 +3,8 @@ title:
   pt: "Partiu Fundão"
   en: "Partiu Fundão"
 summary:
-  pt: "Aplicativo web que cruza a API de GPS da Prefeitura do Rio com os trajetos do GTFS e mostra onde estão os ônibus que vão para o campus do Fundão da UFRJ."
-  en: "A web app that combines Rio City Hall's GPS API with GTFS routes to show where the buses heading to UFRJ's Fundão campus are."
+  pt: "Aplicativo web que cruza a API de GPS da Prefeitura do Rio com os trajetos do GTFS e mostra os ônibus que passam pelo campus do Fundão da UFRJ. A página traz uma versão refeita, com o mapa das linhas."
+  en: "A web app that combines Rio City Hall's GPS API with GTFS routes to show the buses that serve UFRJ's Fundão campus. The page has a rebuilt version with the route map."
 role:
   pt: "Autor."
   en: "Author."

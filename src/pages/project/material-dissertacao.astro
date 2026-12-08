@@ -1,19 +1,27 @@
 ---
 // Mesmo endereço do site anterior: é o caminho citado na dissertação.
 import Base from '../../layouts/Base.astro';
+import MapView from '../../components/MapView.astro';
 
 const title = 'Mapas interativos da dissertação';
+const pdf = 'https://objdig.ufrj.br/42/teses/928973.pdf';
 const maps = [
   {
-    src: '/project/material-dissertacao/mapa_bairros_rj.html',
-    caption: 'Mapa 1 - Percentual de residentes que receberam até 5 salários mínimos por bairro em 2010.',
-    source: 'Fonte: Censo de 2010. Elaboração própria.',
+    id: 'mapa-1',
+    short: 'Mapa 1 · Renda por bairro',
+    caption: 'Mapa 1. Percentual de residentes que receberam até 5 salários mínimos por bairro em 2010',
+    text: 'Os bairros mais escuros concentram mais moradores com renda de até 5 salários mínimos. As linhas mostram os trajetos do BRT, do VLT, do metrô e dos trens; cada camada pode ser ligada e desligada no controle do canto superior direito.',
+    source: 'Fonte: Censo Demográfico de 2010. Elaboração própria.',
+    src: '/data/dissertacao/renda-bairros.json',
   },
   {
-    src: '/project/material-dissertacao/bairros_RAIS_Rio.html',
+    id: 'mapa-2',
+    short: 'Mapa 2 · Empregos formais',
     caption:
-      'Mapa 2 - Classificação da variação de vínculos ativos de cada bairro em relação ao total do município entre 2019 e 2020.',
-    source: 'Fonte: Dados da RAIS via datalake Base dos Dados. Elaboração própria.',
+      'Mapa 2. Classificação da variação de vínculos ativos de cada bairro em relação ao total do município entre 2019 e 2020',
+    text: 'Cada bairro é classificado pela variação da sua participação no total de vínculos formais do município entre 2019 e 2020, primeiro ano da pandemia de Covid-19.',
+    source: 'Fonte: RAIS, via datalake da Base dos Dados. Elaboração própria.',
+    src: '/data/dissertacao/vinculos-bairros.json',
   },
 ];
 ---
@@ -25,67 +33,85 @@ const maps = [
   description="Mapas interativos da dissertação A economia política do Sistema BRT da cidade do Rio de Janeiro (IPPUR-UFRJ)."
   path="/project/material-dissertacao/"
 >
+  <nav class="crumbs" aria-label="Caminho">
+    <a href="/project/">Projetos</a>
+    <span aria-hidden="true">/</span>
+    <span>{title}</span>
+  </nav>
+
   <header class="page-head">
     <h1>{title}</h1>
     <p>
-      Os mapas abaixo fazem parte da dissertação de mestrado apresentada ao Programa de Pós-Graduação em
-      Planejamento Urbano e Regional da Universidade Federal do Rio de Janeiro (UFRJ).
+      Material complementar da dissertação <em>A economia política do Sistema BRT da cidade do Rio de Janeiro</em>,
+      defendida em 2022 no Programa de Pós-Graduação em Planejamento Urbano e Regional da UFRJ (IPPUR).
     </p>
+    <ul class="actions">
+      <li><a class="button primary" href={pdf}>Ler a dissertação (PDF)</a></li>
+      {maps.map((map) => <li><a class="button" href={`#${map.id}`}>{map.short}</a></li>)}
+    </ul>
   </header>
 
+  {
+    maps.map((map) => (
+      <section class="map-section" id={map.id}>
+        <h2>{map.caption}</h2>
+        <p class="lead">{map.text}</p>
+        <MapView src={map.src} label={map.caption} height="34rem" />
+        <p class="source">{map.source} Passe o mouse ou toque em um bairro para ver os valores.</p>
+      </section>
+    ))
+  }
+
   <section class="cite">
-    <h2>Para citar</h2>
+    <h2>Como citar</h2>
     <p>
       LALTUF, Igor. <strong>A Economia Política do Sistema BRT da cidade do Rio de Janeiro</strong>. 2022.
       Dissertação (Mestrado em Planejamento Urbano e Regional). Instituto de Pesquisa e Planejamento Urbano e
       Regional, Universidade Federal do Rio de Janeiro, Rio de Janeiro, 2022.
     </p>
-    <p><a href="https://objdig.ufrj.br/42/teses/928973.pdf">Dissertação completa (PDF)</a></p>
   </section>
-
-  {
-    maps.map((map) => (
-      <figure>
-        <figcaption>{map.caption}</figcaption>
-        <iframe src={map.src} title={map.caption} loading="lazy" />
-        <p class="source">{map.source}</p>
-      </figure>
-    ))
-  }
 </Base>
 
 <style>
-  .cite {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
+  .map-section {
+    margin-top: 3rem;
+    scroll-margin-top: 1.5rem;
+  }
+
+  .map-section h2 {
+    max-width: 52rem;
+    font-size: 1.3rem;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .lead {
     max-width: var(--measure);
-  }
-
-  .cite h2 {
-    font-size: 1.4rem;
-  }
-
-  figure {
-    margin: 2.5rem 0 0;
-  }
-
-  figcaption {
-    margin-bottom: 0.6rem;
-    font-weight: 600;
-  }
-
-  iframe {
-    display: block;
-    width: 100%;
-    height: 500px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
+    margin: 0.5rem 0 1rem;
+    color: var(--muted);
   }
 
   .source {
-    margin-top: 0.4rem;
-    font-size: 0.95rem;
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
     color: var(--muted);
+  }
+
+  .cite {
+    max-width: var(--measure);
+    margin-top: 3.5rem;
+    padding: 1.1rem 1.3rem;
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .cite h2 {
+    margin-bottom: 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  .cite p {
+    font-size: 0.97rem;
   }
 </style>

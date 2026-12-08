@@ -13,10 +13,12 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "leaflet": "^1.9.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/leaflet": "^1.9.23",
     "typescript": "^6.0.3"
   }
 }

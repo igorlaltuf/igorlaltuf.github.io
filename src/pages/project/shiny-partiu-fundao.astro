@@ -9,58 +9,176 @@ const title = 'Partiu Fundão';
   lang="pt"
   route="project"
   title={title}
-  description="Aplicativo web que mostra a localização dos ônibus que vão para o campus do Fundão da UFRJ."
+  description="Mapa das linhas de ônibus municipais que passam pelo campus do Fundão da UFRJ, a partir do aplicativo Partiu Fundão."
   path="/project/shiny-partiu-fundao/"
 >
+  <nav class="crumbs" aria-label="Caminho">
+    <a href="/project/">Projetos</a>
+    <span aria-hidden="true">/</span>
+    <span>{title}</span>
+  </nav>
+
   <header class="page-head">
     <h1>{title}</h1>
-    <p>Aplicativo web que mostra onde estão os ônibus que vão para o campus do Fundão da UFRJ.</p>
+    <p>
+      Um aplicativo web para quem vai de ônibus ao campus do Fundão da UFRJ: escolha a linha e o sentido e veja o
+      trajeto no mapa.
+    </p>
+    <ul class="actions">
+      <li><a class="button primary" href="#mapa">Ver as linhas no mapa</a></li>
+      <li><a class="button" href="#sobre">Como funciona</a></li>
+      <li><a class="button" href="https://github.com/igorlaltuf/shiny-fundao">Código</a></li>
+    </ul>
   </header>
 
-  <div class="project">
-    <p>
-      O "Partiu Fundão" é um aplicativo web que cruza os dados da API de GPS disponibilizada pela Prefeitura do Rio
-      de Janeiro com os trajetos do arquivo GTFS e mostra a localização dos ônibus que vão para o campus do Fundão
-      da UFRJ.
+  <section id="fundao" data-src="/data/fundao/linhas.json">
+    <h2 id="mapa">Linhas que passam pelo Fundão</h2>
+    <form class="controls" onsubmit="return false">
+      <label>
+        <span>Linha de ônibus</span>
+        <select id="linha"></select>
+      </label>
+      <label>
+        <span>Sentido</span>
+        <select id="sentido"></select>
+      </label>
+      <button type="button" id="localizar" class="button">Mostrar onde estou</button>
+    </form>
+    <div class="map-canvas" role="region" aria-label="Mapa com o trajeto da linha escolhida">
+      <p class="map-status">Carregando mapa…</p>
+    </div>
+    <p class="hint" id="mensagem" aria-live="polite">
+      O ponto verde marca o início do trajeto e o vermelho, o fim.
     </p>
-    <ul class="links">
-      <li><a href="https://igorlaltuf.shinyapps.io/onibus_fundao/">Abrir o aplicativo</a></li>
-      <li><a href="https://github.com/igorlaltuf/shiny-fundao">Código</a></li>
-    </ul>
+  </section>
+
+  <section class="about" id="sobre">
+    <h2>Como funciona</h2>
+    <p>
+      O Partiu Fundão foi criado em 2022 em R, com Shiny e Leaflet. Ele cruzava duas fontes públicas: os trajetos
+      das linhas, publicados pela Prefeitura do Rio no formato GTFS, e a API de GPS dos ônibus municipais. Para
+      cada linha, o aplicativo mantinha só os veículos que estavam a até 25 metros do trajeto e os mostrava no mapa
+      junto com a posição de quem consultava.
+    </p>
+    <p>
+      O mapa acima é uma versão refeita para este site, que roda direto no navegador com os mesmos trajetos do
+      aplicativo original.
+    </p>
+    <div class="notice">
+      <strong>Posição dos ônibus em tempo real</strong>
+      <p>
+        A API de GPS que o aplicativo usava foi descontinuada pela Prefeitura. O serviço que a substituiu não pode
+        ser lido diretamente por uma página estática como esta, então esta versão mostra apenas os trajetos.
+      </p>
+    </div>
     <ul class="tags">
       <li class="tag">R</li>
       <li class="tag">Shiny</li>
+      <li class="tag">Leaflet</li>
       <li class="tag">GTFS</li>
     </ul>
-    <img
-      src="/img/projects/partiu-fundao.webp"
-      alt="Mapa com os trajetos das linhas de ônibus até a Cidade Universitária, na Ilha do Fundão."
-      width="1000"
-      height="800"
-    />
-  </div>
+  </section>
 </Base>
 
+<script>
+  import '../../scripts/fundao.ts';
+</script>
+
 <style>
-  .project {
+  section {
+    margin-top: 2.5rem;
+  }
+
+  section h2 {
+    font-size: 1.4rem;
+    scroll-margin-top: 1.5rem;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem 1rem;
+    margin: 1rem 0;
+  }
+
+  .controls label {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.2rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .controls select {
+    min-width: 11rem;
+    padding: 0.4rem 0.6rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--text);
+    font: inherit;
+  }
+
+  .controls button {
+    background: var(--bg);
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  .controls button:hover {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  .map-canvas {
+    position: relative;
+    z-index: 0;
+    height: 34rem;
+    max-height: 75vh;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
+  .map-status {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+  }
+
+  .hint {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
     max-width: var(--measure);
+  }
+
+  .notice {
+    padding: 0.9rem 1.1rem;
+    background: var(--surface);
+    border-left: 3px solid #b7791f;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .notice p {
+    margin-top: 0.25rem;
+    font-size: 0.97rem;
   }
 
   .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;
-  }
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-top: 0.5rem;
-    border: 1px solid var(--line);
-    border-radius: 4px;
   }
 </style>

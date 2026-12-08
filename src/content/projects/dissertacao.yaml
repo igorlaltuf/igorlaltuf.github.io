@@ -1,0 +1,21 @@
+group: app
+title:
+  pt: "Mapas interativos da dissertação"
+  en: "Interactive maps from my master's thesis"
+summary:
+  pt: "Mapas interativos da dissertação \"A economia política do Sistema BRT da cidade do Rio de Janeiro\" (IPPUR-UFRJ): renda por bairro e variação dos vínculos de emprego no município."
+  en: "Interactive maps from the thesis \"The political economy of the BRT system in the city of Rio de Janeiro\" (IPPUR-UFRJ): income by neighbourhood and changes in formal employment across the city."
+role:
+  pt: "Autor."
+  en: "Author."
+context:
+  pt: "IPPUR-UFRJ"
+  en: "IPPUR-UFRJ"
+period: "2022"
+stack: ["R", "Leaflet"]
+links:
+  - label: { pt: "Abrir os mapas", en: "Open the maps (in Portuguese)" }
+    url: "/project/material-dissertacao/"
+  - label: { pt: "Dissertação (PDF)", en: "Thesis (PDF)" }
+    url: "https://objdig.ufrj.br/42/teses/928973.pdf"
+order: 3

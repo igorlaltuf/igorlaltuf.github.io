@@ -1,0 +1,221 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from './ProjectCard.astro';
+import { tr, ui, type Lang, type Section, type Text } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  section: Section;
+}
+
+interface Row {
+  when: string;
+  title: string;
+  url?: string;
+  meta?: string;
+  note?: string;
+  tag?: string;
+  links?: { label: Text; url: string }[];
+  image?: string;
+  summary?: string;
+  keywords?: string[];
+}
+
+const { lang, section } = Astro.props;
+const t = ui[lang];
+
+const projects =
+  section === 'project'
+    ? (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order)
+    : [];
+
+// Cada seção vira um ou mais grupos de linhas, no formato de listagem do Quarto.
+let groups: { heading?: string; rows: Row[] }[] = [];
+
+if (section === 'publication') {
+  const all = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
+  const order = ['article', 'chapter', 'thesis', 'working-paper', 'report', 'media'] as const;
+  groups = order
+    .map((type) => ({
+      heading: t.pubTypes[type],
+      rows: all
+        .filter((entry) => entry.data.type === type)
+        .map(({ data }) => ({
+          when: String(data.year),
+          title: data.title,
+          meta: `${data.authors} ${tr(data.venue, lang)}`,
+          note: data.note?.[lang],
+          summary: data.summary?.[lang],
+          keywords: data.keywords?.[lang],
+          links: data.links,
+        })),
+    }))
+    .filter((group) => group.rows.length > 0);
+}
+
+if (section === 'event') {
+  const all = (await getCollection('events')).sort(
+    (a, b) => b.data.year - a.data.year || b.data.order - a.data.order,
+  );
+  groups = [
+    {
+      rows: all.map(({ data }) => ({
+        when: String(data.year),
+        title: data.title,
+        meta: [tr(data.event, lang), data.place && tr(data.place, lang)].filter(Boolean).join(' · '),
+        tag: data.kind[lang],
+        links: data.links,
+        image: data.image,
+      })),
+    },
+  ];
+}
+
+---
+
+<Base lang={lang} route={section} title={t.nav[section]} description={t.lead[section]}>
+  <header class="page-head">
+    <h1>{t.nav[section]}</h1>
+    <p>{t.lead[section]}</p>
+  </header>
+
+  {
+    section === 'project' &&
+      (['r-package', 'app'] as const).map((group) => (
+        <section class="group">
+          <h2>{t.projectGroups[group]}</h2>
+          <div class="card-grid">
+            {projects
+              .filter((project) => project.data.group === group)
+              .map((project) => (
+                <ProjectCard project={project} lang={lang} heading="h3" />
+              ))}
+          </div>
+        </section>
+      ))
+  }
+
+  {
+    groups.map((group) => (
+      <section class="group">
+        {group.heading && <h2>{group.heading}</h2>}
+        <ul class="listing">
+          {group.rows.map((row) => {
+            const Heading = group.heading ? 'h3' : 'h2';
+            return (
+              <li class:list={{ 'has-image': row.image }}>
+                <span class="when">{row.when}</span>
+                <div class="body">
+                  <Heading class="row-title">
+                    {row.url ? (
+                      <a href={row.url}>
+                        {row.title}
+                      </a>
+                    ) : (
+                      row.title
+                    )}
+                  </Heading>
+                  {row.meta && <p class="meta">{row.meta}</p>}
+                  {row.summary && <p class="summary">{row.summary}</p>}
+                  {row.note && <p class="note">{row.note}</p>}
+                  {row.keywords && (
+                    <ul class="keywords" aria-label={t.keywordsLabel}>
+                      {row.keywords.map((keyword) => (
+                        <li class="tag">{keyword}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {(row.tag || (row.links && row.links.length > 0)) && (
+                    <ul class="links">
+                      {row.tag && <li class="tag">{row.tag}</li>}
+                      {row.links?.map((link) => (
+                        <li>
+                          <a href={link.url}>{tr(link.label, lang)}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+                {row.image && (
+                  <a class="thumb" href={row.image}>
+                    <img src={row.image} alt={t.photoAlt} loading="lazy" />
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .row-title {
+    font-size: 1.1rem;
+    line-height: 1.35;
+  }
+
+  .row-title a {
+    color: inherit;
+    text-decoration-color: var(--line);
+  }
+
+  .row-title a:hover {
+    color: var(--accent);
+  }
+
+  .group > .card-grid {
+    margin-top: 1.25rem;
+  }
+
+  .summary {
+    font-size: 0.98rem;
+  }
+
+  .keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  /* Foto ou cartaz do evento, à direita da linha. */
+  .listing > li.has-image {
+    grid-template-columns: 4.5rem 1fr 10rem;
+  }
+
+  .thumb {
+    align-self: start;
+  }
+
+  .thumb img {
+    display: block;
+    width: 10rem;
+    height: 10rem;
+    object-fit: contain;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  @media (max-width: 44rem) {
+    .listing > li.has-image {
+      grid-template-columns: 4.5rem 1fr;
+    }
+
+    .thumb {
+      grid-column: 2;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .listing > li.has-image {
+      grid-template-columns: 1fr;
+    }
+
+    .thumb {
+      grid-column: 1;
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+group: app
+title:
+  pt: "Partiu Fundão"
+  en: "Partiu Fundão"
+summary:
+  pt: "Aplicativo web que cruza a API de GPS da Prefeitura do Rio com os trajetos do GTFS e mostra onde estão os ônibus que vão para o campus do Fundão da UFRJ."
+  en: "A web app that combines Rio City Hall's GPS API with GTFS routes to show where the buses heading to UFRJ's Fundão campus are."
+role:
+  pt: "Autor."
+  en: "Author."
+context:
+  pt: "Projeto pessoal"
+  en: "Personal project"
+period: "2022"
+stack: ["R", "Shiny", "GTFS"]
+links:
+  - label: { pt: "Página do projeto", en: "Project page (in Portuguese)" }
+    url: "/project/shiny-partiu-fundao/"
+  - label: { pt: "Código", en: "Code" }
+    url: "https://github.com/igorlaltuf/shiny-fundao"
+order: 2

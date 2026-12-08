@@ -1,0 +1,21 @@
+group: r-package
+title:
+  pt: "ispdata"
+  en: "ispdata"
+summary:
+  pt: "Dá acesso aos dados do Instituto de Segurança Pública do Rio de Janeiro (ISP), como estatísticas criminais, apreensões de armas e feminicídio, além dos dados espaciais das UPPs e das regiões, áreas e circunscrições integradas de segurança pública."
+  en: "Gives access to data from the Rio de Janeiro Public Security Institute (ISP), such as crime statistics, gun seizures and femicide, plus spatial data for Pacifying Police Units (UPPs) and integrated public safety regions, areas and circumscriptions."
+role:
+  pt: "Autor e mantenedor."
+  en: "Author and maintainer."
+context:
+  pt: "Código aberto"
+  en: "Open source"
+period: "2023–"
+stack: ["R", "CRAN"]
+links:
+  - label: { pt: "CRAN", en: "CRAN" }
+    url: "https://cran.r-project.org/package=ispdata"
+  - label: { pt: "Código", en: "Code" }
+    url: "https://github.com/igorlaltuf/ispdata"
+order: 3

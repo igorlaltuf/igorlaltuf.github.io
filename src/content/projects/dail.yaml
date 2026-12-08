@@ -1,0 +1,21 @@
+group: r-package
+title:
+  pt: "dail"
+  en: "dail"
+summary:
+  pt: "Baixa os dados públicos da Lei de Acesso à Informação e faz buscas nos pedidos e recursos registrados no Executivo federal desde 2015."
+  en: "Downloads the public data from Brazil's Access to Information Law and searches the information requests and appeals filed with the federal executive since 2015."
+role:
+  pt: "Autor e mantenedor."
+  en: "Author and maintainer."
+context:
+  pt: "Código aberto"
+  en: "Open source"
+period: "2022–"
+stack: ["R", "CRAN"]
+links:
+  - label: { pt: "CRAN", en: "CRAN" }
+    url: "https://cran.r-project.org/package=dail"
+  - label: { pt: "Código", en: "Code" }
+    url: "https://github.com/igorlaltuf/dail"
+order: 1

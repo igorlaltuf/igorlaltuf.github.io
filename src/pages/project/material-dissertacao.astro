@@ -1,0 +1,91 @@
+---
+// Mesmo endereço do site anterior: é o caminho citado na dissertação.
+import Base from '../../layouts/Base.astro';
+
+const title = 'Mapas interativos da dissertação';
+const maps = [
+  {
+    src: '/project/material-dissertacao/mapa_bairros_rj.html',
+    caption: 'Mapa 1 - Percentual de residentes que receberam até 5 salários mínimos por bairro em 2010.',
+    source: 'Fonte: Censo de 2010. Elaboração própria.',
+  },
+  {
+    src: '/project/material-dissertacao/bairros_RAIS_Rio.html',
+    caption:
+      'Mapa 2 - Classificação da variação de vínculos ativos de cada bairro em relação ao total do município entre 2019 e 2020.',
+    source: 'Fonte: Dados da RAIS via datalake Base dos Dados. Elaboração própria.',
+  },
+];
+---
+
+<Base
+  lang="pt"
+  route="project"
+  title={title}
+  description="Mapas interativos da dissertação A economia política do Sistema BRT da cidade do Rio de Janeiro (IPPUR-UFRJ)."
+  path="/project/material-dissertacao/"
+>
+  <header class="page-head">
+    <h1>{title}</h1>
+    <p>
+      Os mapas abaixo fazem parte da dissertação de mestrado apresentada ao Programa de Pós-Graduação em
+      Planejamento Urbano e Regional da Universidade Federal do Rio de Janeiro (UFRJ).
+    </p>
+  </header>
+
+  <section class="cite">
+    <h2>Para citar</h2>
+    <p>
+      LALTUF, Igor. <strong>A Economia Política do Sistema BRT da cidade do Rio de Janeiro</strong>. 2022.
+      Dissertação (Mestrado em Planejamento Urbano e Regional). Instituto de Pesquisa e Planejamento Urbano e
+      Regional, Universidade Federal do Rio de Janeiro, Rio de Janeiro, 2022.
+    </p>
+    <p><a href="https://objdig.ufrj.br/42/teses/928973.pdf">Dissertação completa (PDF)</a></p>
+  </section>
+
+  {
+    maps.map((map) => (
+      <figure>
+        <figcaption>{map.caption}</figcaption>
+        <iframe src={map.src} title={map.caption} loading="lazy" />
+        <p class="source">{map.source}</p>
+      </figure>
+    ))
+  }
+</Base>
+
+<style>
+  .cite {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-width: var(--measure);
+  }
+
+  .cite h2 {
+    font-size: 1.4rem;
+  }
+
+  figure {
+    margin: 2.5rem 0 0;
+  }
+
+  figcaption {
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 500px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+
+  .source {
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+</style>

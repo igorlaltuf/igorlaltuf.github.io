@@ -1,0 +1,66 @@
+---
+// Mesmo endereço da página do projeto no site anterior.
+import Base from '../../layouts/Base.astro';
+
+const title = 'Partiu Fundão';
+---
+
+<Base
+  lang="pt"
+  route="project"
+  title={title}
+  description="Aplicativo web que mostra a localização dos ônibus que vão para o campus do Fundão da UFRJ."
+  path="/project/shiny-partiu-fundao/"
+>
+  <header class="page-head">
+    <h1>{title}</h1>
+    <p>Aplicativo web que mostra onde estão os ônibus que vão para o campus do Fundão da UFRJ.</p>
+  </header>
+
+  <div class="project">
+    <p>
+      O "Partiu Fundão" é um aplicativo web que cruza os dados da API de GPS disponibilizada pela Prefeitura do Rio
+      de Janeiro com os trajetos do arquivo GTFS e mostra a localização dos ônibus que vão para o campus do Fundão
+      da UFRJ.
+    </p>
+    <ul class="links">
+      <li><a href="https://igorlaltuf.shinyapps.io/onibus_fundao/">Abrir o aplicativo</a></li>
+      <li><a href="https://github.com/igorlaltuf/shiny-fundao">Código</a></li>
+    </ul>
+    <ul class="tags">
+      <li class="tag">R</li>
+      <li class="tag">Shiny</li>
+      <li class="tag">GTFS</li>
+    </ul>
+    <img
+      src="/img/projects/partiu-fundao.webp"
+      alt="Mapa com os trajetos das linhas de ônibus até a Cidade Universitária, na Ilha do Fundão."
+      width="1000"
+      height="800"
+    />
+  </div>
+</Base>
+
+<style>
+  .project {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: var(--measure);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import { htmlLang, profile, routePath, sections, ui, type Lang, type RouteKey } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+  title?: string;
+  description?: string;
+  /** Página só em um idioma, fora das seções: endereço próprio para o canonical. */
+  path?: string;
+}
+
+const { lang, route, title, description, path } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'pt' ? 'en' : 'pt';
+const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${t.role}`;
+const pageDescription = description ?? t.siteDescription;
+const url = (l: Lang) => new URL(routePath(route, l), Astro.site);
+const canonical = path ? new URL(path, Astro.site) : url(lang);
+const navKeys: RouteKey[] = ['home', ...sections];
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="pt-BR" href={url('pt')} />
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <link rel="alternate" hreflang="x-default" href={url('pt')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">{t.skip}</a>
+    <header class="navbar">
+      <div class="wrap">
+        <a class="brand" href={routePath('home', lang)}>{profile.name}</a>
+        <nav aria-label={t.mainNav}>
+          <ul>
+            {
+              navKeys.map((key) => (
+                <li>
+                  <a href={routePath(key, lang)} aria-current={key === route ? 'page' : undefined}>
+                    {t.nav[key]}
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a class="lang" href={routePath(route, other)} lang={htmlLang[other]} hreflang={htmlLang[other]}>
+                {t.otherLang}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© {new Date().getFullYear()} {profile.name}. {t.footer}</p>
+        <ul>
+          <li><a href={profile.linkedin} rel="me">LinkedIn</a></li>
+          <li><a href={profile.github} rel="me">GitHub</a></li>
+          <li><a href={profile.lattes}>Lattes</a></li>
+          <li><a href={profile.orcid}>ORCID</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

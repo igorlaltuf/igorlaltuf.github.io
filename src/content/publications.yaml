@@ -1,0 +1,216 @@
+- id: amazonicidades-2025
+  type: chapter
+  year: 2025
+  authors: "Garzon, L. F. N.; Araujo, N.; Marques, I. L.; Silva, A. M.; Fonseca, D. H. C.; Hollanda, C. M.; Chagas, A. M."
+  title: "A fronteira urbana amazônica em questão: cidades-corredores de commodities ou redes de cidades-territórios?"
+  venue:
+    pt: "In: O Urbano e a Cidade na Paisagem Amazônica. Coleção Amazonicidades, vol. 1. Brasília: Edições do Senado Federal, p. 149-178."
+    en: "In: O Urbano e a Cidade na Paisagem Amazônica. Amazonicidades collection, vol. 1. Brasília: Edições do Senado Federal, pp. 149-178."
+  links:
+    - label: { pt: "Livro na Biblioteca Digital do Senado", en: "Book at the Senate Digital Library" }
+      url: "https://www2.senado.leg.br/bdsf/handle/id/768265"
+  summary:
+    pt: "Discute o papel das cidades médias da Amazônia Legal a partir das 34 cidades intermediárias do Plano Regional de Desenvolvimento da Amazônia (PRDA 2024-2027): se seguirão como instrumento de expansão da fronteira de commodities ou se podem formar redes de economias locais e regionais com maior regulação socioterritorial."
+    en: "Examines the role of mid-sized cities in the Legal Amazon, based on the 34 intermediary cities of the Regional Development Plan for the Amazon (PRDA 2024-2027): whether they will remain instruments for expanding the commodity frontier or can form networks of local and regional economies with stronger social and territorial regulation."
+  keywords:
+    pt: ["Amazônia Legal", "Cidades intermediárias", "Fronteira urbana", "Commodities", "Desenvolvimento regional"]
+    en: ["Legal Amazon", "Intermediary cities", "Urban frontier", "Commodities", "Regional development"]
+
+- id: livro-ettern
+  type: chapter
+  year: 2017
+  authors: "Ghibaudi, J. W.; Marques, I. L."
+  title: "Uma aproximação à economia política do BNDES no período 2003-2014"
+  venue:
+    pt: "In: Vainer, C.; Vieira, F. B. (org.). BNDES: grupos econômicos, setor público e sociedade civil. Rio de Janeiro: Garamond, p. 37-58."
+    en: "In: Vainer, C.; Vieira, F. B. (eds.). BNDES: grupos econômicos, setor público e sociedade civil. Rio de Janeiro: Garamond, pp. 37-58."
+  links:
+    - label: PDF
+      url: "https://web.bndes.gov.br/bib/jspui/bitstream/1408/18980/1/FCLiv213784_BNDES_grupos%20economicos%20setor%20p%c3%bablico%20e%20sociedade%20civil_2017_P_BD.pdf"
+  summary:
+    pt: "Depois de um histórico do papel do BNDES nos principais projetos políticos de desenvolvimento do país, o capítulo faz uma análise geral da ação do banco entre 2003 e 2014: setores produtivos, grupos empresariais e o debate sobre sua atuação."
+    en: "After a history of BNDES's role in Brazil's main political projects for development, the chapter gives an overview of the bank's activity between 2003 and 2014: productive sectors, business groups and the debate about its actions."
+  keywords:
+    pt: ["BNDES", "Financiamento público", "Grupos econômicos", "Economia política"]
+    en: ["BNDES", "Public financing", "Business groups", "Political economy"]
+
+- id: artigo-rppr
+  type: article
+  year: 2022
+  authors: "Garzon, L. F. N.; Laltuf, I."
+  title: "Royalties e a dependência da economia de commodities nas cidades da Amazônia Legal"
+  venue: "Revista Política e Planejamento Regional, v. 9, p. 373-394."
+  links:
+    - label: PDF
+      url: "https://www.revistappr.com.br/artigos/publicados/artigo-royalties-e-a-dependencia-da-economia-de-commodities-nas-cidades-da-amazonia-legal.pdf"
+  summary:
+    pt: "Dimensiona, de forma exploratória, os usos predominantes dos royalties minerais e energéticos em cidades da Amazônia Legal e os relaciona com indicadores de educação e saúde. A hipótese é que compensações desvinculadas de políticas socioambientais reforçam a dependência dos municípios em relação às atividades primário-exportadoras."
+    en: "An exploratory assessment of how mining and energy royalties are used in cities of the Legal Amazon, related to education and health indicators. The hypothesis is that compensation detached from social and environmental policy reinforces municipalities' dependence on primary-export activities."
+  keywords:
+    pt: ["Amazônia", "Neoextrativismo", "Direitos territoriais", "Cidades amazônicas", "Royalties"]
+    en: ["Amazon", "Neo-extractivism", "Territorial rights", "Amazonian cities", "Royalties"]
+
+- id: artigo-sec-xxi
+  type: article
+  year: 2021
+  authors: "Laltuf, I.; Garzon, L. F. N."
+  title: "Indicadores de saúde nas cidades intermediárias amazônicas durante a crise sanitária da Covid-19: sinalizadores de segregação social e injustiça ambiental"
+  venue: "Século XXI – Revista de Ciências Sociais, v. 11, p. 332-361."
+  links:
+    - label: { pt: "Página do artigo", en: "Article page" }
+      url: "https://periodicos.ufsm.br/seculoxxi/article/view/69027"
+    - label: PDF
+      url: "https://periodicos.ufsm.br/seculoxxi/article/view/69027/49095"
+  summary:
+    pt: "Expõe o agravamento da injustiça sanitária e ambiental na Amazônia brasileira durante a pandemia de Covid-19, com destaque para Manaus e para o impacto sobre os povos indígenas, a partir de dados do CNES, da REGIC e do DATASUS."
+    en: "Shows how health and environmental injustice in the Brazilian Amazon worsened during the Covid-19 pandemic, with a focus on Manaus and on the impact on Indigenous peoples, using CNES, REGIC and DATASUS data."
+  keywords:
+    pt: ["Covid-19", "Amazônia", "Indicadores de saúde", "Injustiça ambiental", "Segregação social"]
+    en: ["Covid-19", "Amazon", "Health indicators", "Environmental injustice", "Social segregation"]
+
+- id: artigo-javier-2021
+  type: article
+  year: 2021
+  authors: "Ghibaudi, J. W.; Werner, D.; Crespo, E.; Laltuf, I."
+  title: "El Banco de Desarrollo del Brasil en el proceso de neoliberalización reciente (2003-2019)"
+  venue: "Realidad Económica, v. 51, p. 135-154."
+  links:
+    - label: { pt: "Página do artigo", en: "Article page" }
+      url: "https://ojs.iade.org.ar/index.php/re/article/view/151"
+    - label: PDF
+      url: "https://ojs.iade.org.ar/index.php/re/article/view/151/115"
+  summary:
+    pt: "Estuda o processo de neoliberalização no Brasil tendo o BNDES como caso, de 2003 a 2019, com base em estatísticas operacionais, documentos e entrevistas no banco."
+    en: "Studies neoliberalisation in Brazil through the case of BNDES from 2003 to 2019, based on operational statistics, documents and interviews at the bank."
+  keywords:
+    pt: ["BNDES", "Neoliberalização", "Bancos de desenvolvimento", "Privatizações"]
+    en: ["BNDES", "Neoliberalisation", "Development banks", "Privatisation"]
+
+- id: dissertacao
+  type: thesis
+  year: 2022
+  authors: "Laltuf, I."
+  title: "A economia política do Sistema BRT da cidade do Rio de Janeiro"
+  venue:
+    pt: "Dissertação de mestrado em Planejamento Urbano e Regional, IPPUR-UFRJ. Orientador: Luis Régis Coli Silva Junior; coorientador: Javier Walter Ghibaudi."
+    en: "Master's thesis in Urban and Regional Planning, IPPUR-UFRJ. Advisor: Luis Régis Coli Silva Junior; co-advisor: Javier Walter Ghibaudi."
+  note:
+    pt: "Indicada ao Prêmio Brasileiro Política e Planejamento Urbano e Regional da ANPUR."
+    en: "Nominated for ANPUR's Brazilian Prize for Urban and Regional Policy and Planning."
+  links:
+    - label: PDF
+      url: "https://objdig.ufrj.br/42/teses/928973.pdf"
+    - label: { pt: "Mapas interativos", en: "Interactive maps" }
+      url: "/project/material-dissertacao/"
+  summary:
+    pt: "Analisa, sob a ótica da economia política, as condições que levaram à derrocada do Sistema BRT do Rio de Janeiro, implementado como parte do \"Legado Olímpico\", e identifica os grupos econômicos e as classes sociais mais beneficiados e prejudicados pela sua implantação e operação."
+    en: "Analyses, from a political economy perspective, the conditions that led to the collapse of Rio de Janeiro's BRT system, built as part of the \"Olympic Legacy\", and identifies the economic groups and social classes that gained and lost most from its construction and operation."
+  keywords:
+    pt: ["Sistema BRT", "Economia política", "Infraestrutura de transporte público", "Rio de Janeiro", "Covid-19"]
+    en: ["BRT system", "Political economy", "Public transport infrastructure", "Rio de Janeiro", "Covid-19"]
+
+- id: brazilcrime-td
+  type: working-paper
+  year: 2025
+  authors: "Geraldini, B.; Vargette, G.; Justus, M.; Laltuf, I.; Aransiola, T. J."
+  title: "BrazilCrime: um pacote R para facilitar a pesquisa em segurança pública com dados dos estados e municípios brasileiros"
+  venue:
+    pt: "Texto para Discussão n. 491. Campinas: Instituto de Economia, Unicamp."
+    en: "Texto para Discussão no. 491. Campinas: Institute of Economics, Unicamp."
+  links:
+    - label: { pt: "Página do texto", en: "Paper page" }
+      url: "https://eco.unicamp.br/texto-para-discussao/brazilcrime-um-pacote-r-para-facilitar-a-pesquisa-em-seguranca-publica-com-dados-dos-estados-e-municipios-brasileiros"
+    - label: PDF
+      url: "https://www.eco.unicamp.br/images/arquivos/artigos/TD/TD491.pdf"
+  summary:
+    pt: "Apresenta o pacote R BrazilCrime, que disponibiliza de forma mais rápida e organizada os dados públicos do SINESP, a plataforma de informações de segurança pública do Ministério da Justiça e Segurança Pública."
+    en: "Introduces the R package BrazilCrime, which provides faster and more organised access to public data from SINESP, the public security information platform of Brazil's Ministry of Justice and Public Security."
+  keywords:
+    pt: ["Segurança pública", "Criminalidade", "Séries temporais", "Previsão estatística", "Modelos autorregressivos"]
+    en: ["Public security", "Crime", "Time series", "Statistical forecasting", "Autoregressive models"]
+
+- id: ilicitos-ambientais
+  type: report
+  year: 2025
+  authors: "Laltuf, I."
+  title: "Ilícitos ambientais: relatório sobre a qualidade dos dados públicos e acesso à informação nos estados das regiões Norte e Nordeste"
+  venue: "Fiquem Sabendo."
+  links:
+    - label: { pt: "Sobre o relatório", en: "About the report" }
+      url: "https://fiquemsabendo.com.br/meio-ambiente/qualidade-dados-ilicitos-ambientais-norte-nordeste"
+  summary:
+    pt: "Avalia como os estados do Norte e do Nordeste estruturam e disponibilizam informações sobre infrações ambientais, a partir de pedidos de acesso à informação enviados a 16 entes estaduais entre março e maio de 2025. Integra o projeto Fiscais do Clima."
+    en: "Assesses how states in Brazil's North and Northeast structure and publish information on environmental offences, based on freedom-of-information requests sent to 16 state bodies between March and May 2025. Part of the Fiscais do Clima project."
+  keywords:
+    pt: ["Ilícitos ambientais", "Qualidade de dados", "Lei de Acesso à Informação", "Transparência", "Norte e Nordeste"]
+    en: ["Environmental offences", "Data quality", "Freedom of information", "Transparency", "North and Northeast Brazil"]
+
+- id: verde-nas-escolas
+  type: report
+  year: 2024
+  authors: "Laltuf, I."
+  title: "O acesso ao verde e a resiliência climática nas escolas das capitais brasileiras"
+  venue: "Instituto Alana; Fiquem Sabendo."
+  links:
+    - label: { pt: "Página da pesquisa", en: "Study page" }
+      url: "https://alana.org.br/pesquisa-verde-nas-escolas/"
+    - label: PDF
+      url: "https://alana.org.br/wp-content/uploads/2024/12/Relatorio_O_acesso_ao_verde.pdf"
+  summary:
+    pt: "Pesquisa desenvolvida pelo Instituto Alana e pela Fiquem Sabendo, com dados produzidos pelo MapBiomas, sobre quanto de área verde existe nas escolas de educação básica das capitais brasileiras, como elas estão expostas a riscos climáticos e como esses fatores se relacionam com raça, localização e índices socioeconômicos."
+    en: "A study by Instituto Alana and Fiquem Sabendo, with data produced by MapBiomas, on how much green space exists in primary schools in Brazil's state capitals, how exposed they are to climate risks, and how these factors relate to race, location and socioeconomic indicators."
+  keywords:
+    pt: ["Áreas verdes", "Escolas", "Risco climático", "Desigualdade", "Racismo ambiental"]
+    en: ["Green space", "Schools", "Climate risk", "Inequality", "Environmental racism"]
+
+- id: lobby-agrotoxicos
+  type: report
+  year: 2024
+  authors: "Laltuf, I."
+  title: "Regulamentação de agrotóxicos: o trânsito de lobistas no Executivo federal em meio à definição de novas regras"
+  venue:
+    pt: "Fiquem Sabendo, projeto Lobby na Comida."
+    en: "Fiquem Sabendo, Lobby na Comida project."
+  links:
+    - label: { pt: "Sobre o relatório", en: "About the report" }
+      url: "https://fiquemsabendo.com.br/saude/governo-federal-se-reuniu-com-lobistas-e-empresas-de-agrotoxicos-ao-menos-uma-vez-a-cada-5-horas-entre-2022-e-2024/"
+  summary:
+    pt: "Terceiro relatório do projeto Lobby na Comida, feito em parceria com O Joio e O Trigo. Usa os dados da Agenda Transparente para analisar o trânsito de lobistas e de representantes de empresas de agrotóxicos no Executivo federal durante as discussões sobre o Imposto Seletivo da Reforma Tributária e a Nova Lei dos Agrotóxicos."
+    en: "The third report of the Lobby na Comida project, produced in partnership with O Joio e O Trigo. It uses Agenda Transparente data to analyse the movement of lobbyists and pesticide company representatives in the federal executive during the debates on the Selective Tax in Brazil's tax reform and the new Pesticides Law."
+  keywords:
+    pt: ["Lobby", "Agrotóxicos", "Agendas oficiais", "Reforma Tributária", "Transparência"]
+    en: ["Lobbying", "Pesticides", "Official schedules", "Tax reform", "Transparency"]
+
+- id: lobby-da-carne
+  type: report
+  year: 2025
+  authors: "Fiquem Sabendo; O Joio e O Trigo."
+  title: "Lobby da Carne: como frigoríficos atuaram para livrar a carne de impostos sem garantia de benefício ao consumidor"
+  venue:
+    pt: "Levantamento de dados para série de reportagens."
+    en: "Data survey for a reporting series."
+  links:
+    - label: { pt: "Sobre o levantamento", en: "About the survey" }
+      url: "https://fiquemsabendo.com.br/institucional/lobby-da-carne-como-frigorificos-atuaram-para-livrar-a-carne-de-impostos-sem-garantia-de-beneficio-ao-consumidor/"
+  summary:
+    pt: "Levantamento feito pela Fiquem Sabendo em parceria com O Joio e O Trigo que analisou 1.032 compromissos em agendas oficiais do Executivo federal, recuperados pela Agenda Transparente, e documentos obtidos via Lei de Acesso à Informação, para mostrar como frigoríficos e associações do setor atuaram pela isenção da carne na Reforma Tributária."
+    en: "A survey by Fiquem Sabendo in partnership with O Joio e O Trigo that analysed 1,032 meetings in the federal executive's official schedules, retrieved through Agenda Transparente, and documents obtained via freedom-of-information requests, to show how meatpackers and industry associations worked to exempt meat from taxes in Brazil's tax reform."
+  keywords:
+    pt: ["Lobby", "Indústria da carne", "Agendas oficiais", "Reforma Tributária", "Transparência"]
+    en: ["Lobbying", "Meat industry", "Official schedules", "Tax reform", "Transparency"]
+
+- id: muckrock-2025
+  type: media
+  year: 2025
+  authors: "Laltuf, I.; Seta, I.; Ibrahimovic, S."
+  title: "How Fiquem Sabendo uncovered Bolsonaro's taxpayer-funded steak dinners, jet ski trips and Carnival celebrations"
+  venue: "MuckRock."
+  links:
+    - label: { pt: "Ler o texto", en: "Read the piece" }
+      url: "https://www.muckrock.com/news/archives/2025/mar/26/how-fiquem-sabendo-uncovered-bolsonaros-taxpayer-funded-steak-dinners-jet-ski-trips-and-carnival-celebrations/"
+  summary:
+    pt: "Tutorial sobre como a Fiquem Sabendo usou pedidos de acesso à informação e o DocumentCloud para tornar pesquisáveis as notas fiscais dos cartões corporativos da Presidência da República."
+    en: "A tutorial on how Fiquem Sabendo used records requests and DocumentCloud to make the receipts of the Brazilian presidency's corporate cards searchable."
+  keywords:
+    pt: ["Cartões corporativos", "Lei de Acesso à Informação", "DocumentCloud", "Gastos públicos"]
+    en: ["Corporate cards", "Freedom of information", "DocumentCloud", "Public spending"]

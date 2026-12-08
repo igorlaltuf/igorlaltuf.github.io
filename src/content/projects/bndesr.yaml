@@ -1,0 +1,21 @@
+group: r-package
+title:
+  pt: "bndesr"
+  en: "bndesr"
+summary:
+  pt: "Dá acesso aos dados de desembolsos e contratos do BNDES desde 1995 e facilita a importação dos dados do banco para o R."
+  en: "Gives access to data on BNDES disbursements and contracts since 1995 and makes it easy to import the bank's data into R."
+role:
+  pt: "Autor e mantenedor."
+  en: "Author and maintainer."
+context:
+  pt: "Código aberto"
+  en: "Open source"
+period: "2023–"
+stack: ["R", "CRAN"]
+links:
+  - label: { pt: "CRAN", en: "CRAN" }
+    url: "https://cran.r-project.org/package=bndesr"
+  - label: { pt: "Código", en: "Code" }
+    url: "https://github.com/igorlaltuf/bndesr"
+order: 2

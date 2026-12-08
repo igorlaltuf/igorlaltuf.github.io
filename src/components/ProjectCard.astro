@@ -1,0 +1,82 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { tr, ui, type Lang } from '../i18n';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Lang;
+  heading?: 'h2' | 'h3';
+}
+
+const { project, lang, heading: Heading = 'h2' } = Astro.props;
+const p = project.data;
+---
+
+<article class="card">
+  <p class="meta">{p.context[lang]} · {p.period}</p>
+  <Heading class="title">{p.title[lang]}</Heading>
+  <p>{p.summary[lang]}</p>
+  <p class="role"><strong>{ui[lang].roleLabel}:</strong> {p.role[lang]}</p>
+  {
+    p.stack.length > 0 && (
+      <ul class="stack">
+        {p.stack.map((item) => (
+          <li class="tag">{item}</li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    p.links.length > 0 && (
+      <ul class="links">
+        {p.links.map((link) => (
+          <li>
+            <a href={link.url}>{tr(link.label, lang)}</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.25rem 1.35rem 1.35rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
+  .meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .title {
+    font-size: 1.2rem;
+  }
+
+  .role {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .role strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .links {
+    margin-top: auto;
+    padding-top: 0.3rem;
+  }
+</style>

@@ -1,0 +1,23 @@
+group: r-package
+title:
+  pt: "BrazilCrime"
+  en: "BrazilCrime"
+summary:
+  pt: "Dá acesso aos dados do Sistema Nacional de Informações de Segurança Pública (SINESP), por estado e município, desde 2015, para apoiar a pesquisa empírica."
+  en: "Gives access to data from Brazil's National Public Security Information System (SINESP), by state and municipality, since 2015, to support empirical research."
+role:
+  pt: "Coautor, com Giovanni Vargette e Marcelo Justus."
+  en: "Co-author, with Giovanni Vargette and Marcelo Justus."
+context:
+  pt: "Código aberto"
+  en: "Open source"
+period: "2024–"
+stack: ["R", "CRAN"]
+links:
+  - label: { pt: "CRAN", en: "CRAN" }
+    url: "https://cran.r-project.org/package=BrazilCrime"
+  - label: { pt: "Código", en: "Code" }
+    url: "https://github.com/GiovanniVargette/BrazilCrime"
+  - label: { pt: "Texto para discussão", en: "Working paper" }
+    url: "https://www.eco.unicamp.br/images/arquivos/artigos/TD/TD491.pdf"
+order: 4

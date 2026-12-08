@@ -1,0 +1,19 @@
+group: app
+title:
+  pt: "Painel de dados de Teresópolis"
+  en: "Teresópolis data dashboard"
+summary:
+  pt: "Painel interativo com indicadores socioeconômicos, demográficos e de mobilidade para apoiar a revisão do Plano Diretor de Teresópolis (RJ), em parceria com a Câmara Municipal e a organização Planeja Terê."
+  en: "An interactive dashboard of socioeconomic, demographic and mobility indicators supporting the revision of the Teresópolis (RJ) master plan, with the City Council and the civil society organisation Planeja Terê."
+role:
+  pt: "Construção dos indicadores, análise espacial e desenvolvimento do painel."
+  en: "Indicator design, spatial analysis and dashboard development."
+context:
+  pt: "CiDMob · IPPUR-UFRJ"
+  en: "CiDMob · IPPUR-UFRJ"
+period: "2020–2023"
+stack: ["R", "GIS"]
+links:
+  - label: { pt: "Abrir o painel", en: "Open the dashboard (in Portuguese)" }
+    url: "/dashboard-cidimob-teresopolis/"
+order: 1

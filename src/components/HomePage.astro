@@ -1,0 +1,319 @@
+---
+import Base from '../layouts/Base.astro';
+import { education, profile, tr, ui, type Lang } from '../i18n';
+import { experience } from '../experience';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const profileLinks = [
+  { label: 'LinkedIn', url: profile.linkedin },
+  { label: 'GitHub', url: profile.github },
+  { label: 'Lattes', url: profile.lattes },
+  { label: 'ORCID', url: profile.orcid },
+];
+---
+
+<Base lang={lang} route="home">
+  <!-- Mesmo arranjo da página "about" do Quarto: perfil à esquerda, texto à direita. -->
+  <div class="about">
+    <aside class="profile">
+      <img src={profile.photo} alt="" width="270" height="270" />
+      <h1>{profile.name}</h1>
+      <p class="role">{t.role}</p>
+      <p class="org">{t.org} · {t.location}</p>
+      <ul class="profile-links">
+        {
+          profileLinks.map((link) => (
+            <li>
+              <a href={link.url} rel="me">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+
+    <div class="about-body">
+      <section>
+        <h2>{t.bioTitle}</h2>
+        {t.bio.map((paragraph) => <p>{paragraph}</p>)}
+      </section>
+
+      <div class="two-col">
+        <section>
+          <h2>{t.interestsTitle}</h2>
+          <ul class="bullets">
+            {t.interests.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+        <section>
+          <h2>{t.educationTitle}</h2>
+          <ul class="education">
+            {
+              education.map((item) => (
+                <li>
+                  <strong>{tr(item.title, lang)}</strong>
+                  <span>
+                    {item.school}, {item.period}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>{t.experienceTitle}</h2>
+    </div>
+    <ol class="listing timeline">
+      {
+        experience.map((job) => (
+          <li>
+            <div class="when">
+              <span>{tr(job.period, lang)}</span>
+              <img class="logo" src={job.logo} alt="" width="76" height="76" loading="lazy" />
+            </div>
+            <div class="body">
+              <h3>{tr(job.title, lang)}</h3>
+              <p class="meta">{tr(job.org, lang)}</p>
+              <details>
+                <summary>{t.jobDetails}</summary>
+                <div class="job-details">
+                  {job.intro && <p>{tr(job.intro, lang)}</p>}
+                  {job.sections.map((part) => (
+                    <div>
+                      <h4>{tr(part.heading, lang)}</h4>
+                      {part.items && (
+                        <ul class="bullets">
+                          {part.items.map((item) => (
+                            <li>{tr(item, lang)}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {part.text && <p>{tr(part.text, lang)}</p>}
+                      {part.link && (
+                        <p>
+                          <a href={part.link.url}>{tr(part.link.label, lang)}</a>
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </details>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 17rem 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    text-align: center;
+  }
+
+  .profile img {
+    width: 11.5rem;
+    height: 11.5rem;
+    margin-bottom: 0.75rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--surface);
+  }
+
+  .profile h1 {
+    font-size: 1.9rem;
+  }
+
+  .profile .role {
+    font-size: 1.1rem;
+  }
+
+  .profile .org {
+    color: var(--muted);
+  }
+
+  .profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+  }
+
+  .profile-links a {
+    display: inline-block;
+    padding: 0.25rem 0.8rem;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+
+  .profile-links a:hover {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  .about-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .about-body section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .about-body h2,
+  .block-head h2 {
+    font-size: 1.5rem;
+  }
+
+  .about-body p {
+    max-width: var(--measure);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 2rem;
+  }
+
+  .bullets {
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+
+  .bullets li + li {
+    margin-top: 0.3rem;
+  }
+
+  .education {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .education li {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .education strong {
+    font-weight: 600;
+  }
+
+  .education span {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .block {
+    margin-top: 3.5rem;
+  }
+
+  .block-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .timeline > li {
+    grid-template-columns: 10.5rem 1fr;
+  }
+
+  .timeline .when {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    text-align: center;
+  }
+
+  /* Todas as logos ficam em quadros idênticos: mesmo tamanho, fundo branco,
+     logo centralizada. */
+  .timeline .logo {
+    width: 4.75rem;
+    height: 4.75rem;
+    padding: 0.5rem;
+    object-fit: contain;
+    object-position: center;
+    background: #ffffff;
+  }
+
+  /* Atribuições e resultados ficam recolhidos; a setinha expande. */
+  details {
+    margin-top: 0.15rem;
+  }
+
+  summary {
+    width: fit-content;
+    font-size: 0.95rem;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  .job-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-top: 0.75rem;
+    font-size: 0.97rem;
+  }
+
+  .job-details h4 {
+    margin: 0 0 0.3rem;
+    font-size: 0.97rem;
+    font-weight: 600;
+  }
+
+  .job-details p + p {
+    margin-top: 0.3rem;
+  }
+
+  @media (max-width: 48rem) {
+    .about {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .timeline > li {
+      grid-template-columns: 1fr;
+    }
+
+    .timeline .when {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>

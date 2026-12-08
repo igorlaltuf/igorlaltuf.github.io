@@ -1,0 +1,131 @@
+- id: laia-brown-institute-2026
+  year: 2026
+  order: 1
+  title: "LAIA: IA para recursos de Lei de Acesso à Informação"
+  event:
+    pt: "Brown Institute for Media Innovation, Columbia University"
+    en: "Brown Institute for Media Innovation, Columbia University"
+  place: { pt: "Nova York, outubro", en: "New York, October" }
+  kind: { pt: "Apresentação", en: "Presentation" }
+  links:
+    - label: { pt: "Página do projeto", en: "Project page" }
+      url: "https://brown.columbia.edu/portfolio/laia-ai-for-transparency-accuracy-for-democracy/"
+
+- id: semana-combate-corrupcao-2026
+  year: 2026
+  order: 2
+  title: "Estruturação de grandes projetos de controle social de impacto"
+  event:
+    pt: "2ª Semana Internacional de Controle e Combate à Corrupção, Controladoria-Geral do DF"
+    en: "2nd International Week on Oversight and Anti-Corruption, Federal District Comptroller General's Office"
+  place: "Câmara Legislativa do DF, Brasília"
+  kind: { pt: "Palestra", en: "Talk" }
+  links:
+    - label: { pt: "Vídeo", en: "Video (in Portuguese)" }
+      url: "https://www.youtube.com/watch?v=oYT_iBP0etI&t=4424s"
+
+- id: muckrock-foia-friday-2026
+  year: 2026
+  title: "International Public Records FOIAFriday"
+  event:
+    pt: "FOIA Friday, MuckRock. Com Vitor Baptista e Bruno Morassutti (Fiquem Sabendo) e Neus Vidal (Seek Initiative)"
+    en: "FOIA Friday, MuckRock. With Vitor Baptista and Bruno Morassutti (Fiquem Sabendo) and Neus Vidal (Seek Initiative)"
+  place: { pt: "Online, em inglês", en: "Online" }
+  kind: { pt: "Conversa", en: "Conversation" }
+  links:
+    - label: { pt: "Vídeo", en: "Video" }
+      url: "https://www.youtube.com/watch?v=ULbYaMk8O5Y"
+
+- id: codabr-2025
+  year: 2025
+  order: 2
+  title: "Transparência e proteção de dados: acessos, disputas e interpretações no Brasil"
+  event:
+    pt: "Coda.Br 2025, Conferência Brasileira de Jornalismo de Dados e Métodos Digitais"
+    en: "Coda.Br 2025, Brazilian Conference on Data Journalism and Digital Methods"
+  place: "Insper, São Paulo"
+  kind: { pt: "Painel", en: "Panel" }
+  links:
+    - label: { pt: "Página da sessão", en: "Session page" }
+      url: "https://escoladedados.org/coda/coda-br-2025-transparencia-e-protecao-de-dados-acessos-disputas-e-interpretacoes-no-brasil/"
+
+- id: planilhas-em-mapas-2025
+  year: 2025
+  order: 1
+  title: "Como transformar planilhas em mapas interativos"
+  event:
+    pt: "Disciplina de Jornalismo de Dados, curso de Jornalismo da Unisinos"
+    en: "Data Journalism course, Unisinos School of Journalism"
+  kind: { pt: "Aula", en: "Guest lecture" }
+
+- id: muckrock-for-the-record-2024
+  year: 2024
+  order: 2
+  title: "For the Record: How Fiquem Sabendo used records requests and DocumentCloud to reveal corporate card expenditures"
+  event: "MuckRock"
+  place: { pt: "Online, em inglês", en: "Online" }
+  kind: { pt: "Apresentação", en: "Presentation" }
+  links:
+    - label: { pt: "Vídeo", en: "Video" }
+      url: "https://www.youtube.com/watch?v=pu1oqLdmKc8"
+    - label: { pt: "Página da apresentação", en: "Presentation page" }
+      url: "https://www.muckrock.com/news/archives/2024/may/22/for-the-record-how-fiquem-sabendo-used-records-requests-and-documentcloud-to-reveal-corporate-card-expenditures/"
+
+- id: uff-ferramentas-2024
+  year: 2024
+  order: 1
+  title: "O uso de ferramentas de análise de dados na pesquisa acadêmica"
+  event:
+    pt: "Disciplina Metodologia e Técnicas de Pesquisa em Economia, Faculdade de Economia da UFF"
+    en: "Research Methods in Economics course, UFF School of Economics"
+  kind: { pt: "Aula", en: "Guest lecture" }
+
+- id: oficina-r-pur-2023
+  year: 2023
+  order: 1
+  title: "Oficina de R para análise de dados de Planejamento Urbano e Regional"
+  event:
+    pt: "Curso de Gestão Pública para o Desenvolvimento Econômico e Social, IPPUR-UFRJ"
+    en: "Public Management for Economic and Social Development programme, IPPUR-UFRJ"
+  kind: { pt: "Oficina", en: "Workshop" }
+
+- id: ippur-r-2023
+  year: 2023
+  title: "Uso do R na análise de dados públicos"
+  event:
+    pt: "Disciplina eletiva de Mobilidade Urbana, IPPUR-UFRJ"
+    en: "Urban Mobility elective course, IPPUR-UFRJ"
+  kind: { pt: "Aula", en: "Guest lecture" }
+
+- id: abraji-2022
+  year: 2022
+  title: "Quer aprender a programar em R? Os pacotes vão te ajudar"
+  event:
+    pt: "4º Domingo de Dados, 17º Congresso Internacional de Jornalismo Investigativo da Abraji"
+    en: "4th Data Sunday, Abraji's 17th International Congress of Investigative Journalism"
+  place: "FAAP, São Paulo"
+  kind: { pt: "Oficina", en: "Workshop" }
+  image: "/img/events/abraji-2022.webp"
+  links:
+    - label: { pt: "Vídeo", en: "Video" }
+      url: "https://www.youtube.com/watch?v=vKgjx52TYBw"
+    - label: { pt: "Apostila", en: "Handout" }
+      url: "https://sites.google.com/view/apostila-oficina-r/"
+
+- id: semana-ippur-2021-saude
+  year: 2021
+  order: 2
+  title: "Indicadores de saúde nas cidades intermediárias amazônicas como sinalizadores de segregação social e injustiça ambiental"
+  event: "XXVI Semana IPPUR"
+  place: { pt: "UFRJ, evento online", en: "UFRJ, online" }
+  kind: { pt: "Apresentação de trabalho", en: "Paper presentation" }
+  image: "/img/events/semana-ippur-2021-saude.png"
+
+- id: semana-ippur-2021-mobilidade
+  year: 2021
+  order: 1
+  title: "Mobilidade urbana no contexto (desigual) da pandemia de Covid-19"
+  event: "XXVI Semana IPPUR"
+  place: { pt: "UFRJ, evento online", en: "UFRJ, online" }
+  kind: { pt: "Mesa-redonda", en: "Round table" }
+  image: "/img/events/semana-ippur-2021-mobilidade.webp"

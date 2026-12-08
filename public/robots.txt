@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://igorlaltuf.github.io/sitemap-index.xml

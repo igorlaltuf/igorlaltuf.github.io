@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import PostHog from '../components/PostHog.astro';
 import { htmlLang, profile, routePath, sections, ui, type Lang, type RouteKey } from '../i18n';
 
 interface Props {
@@ -39,6 +40,7 @@ const navKeys: RouteKey[] = ['home', ...sections];
     <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <PostHog />
   </head>
   <body>
     <a class="skip" href="#conteudo">{t.skip}</a>

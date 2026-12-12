@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Variable do repositório (Settings → Secrets and variables → Actions → Variables)
+      PUBLIC_POSTHOG_KEY: ${{ vars.PUBLIC_POSTHOG_KEY }}
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
